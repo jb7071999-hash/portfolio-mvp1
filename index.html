@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Junior Brito, desenvolvedor front-end">
+  <title>Junior Brito | Portfólio</title>
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #3b82f6;
+      --text: #e2e8f0;
+      --gray: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--primary);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 10%;
+      background: var(--secondary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: var(--text);
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 60px 10%;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    #sobre p {
+      max-width: 600px;
+      color: var(--gray);
+    }
+
+    .projetos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--secondary);
+      padding: 20px;
+      border-radius: 12px;
+      transition: 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .card a {
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: var(--accent);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: var(--secondary);
+      color: var(--gray);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Junior Brito</h1>
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section id="sobre">
+  <h2>Sobre mim</h2>
+  <p>
+    Desenvolvedor Front-end focado em criar interfaces modernas,
+    rápidas e responsivas com JavaScript e React.
+  </p>
+</section>
+
+<section id="projetos">
+  <h2>Projetos</h2>
+  <div class="projetos-grid" id="lista-projetos"></div>
+</section>
+
+<section id="contato">
+  <h2>Contato</h2>
+  <p>Quer trabalhar comigo? Me chame:</p>
+  <a class="btn" href="mailto:seuemail@gmail.com">Enviar Email</a>
+</section>
+
+<footer>
+  <p>© 2026 - Junior Brito</p>
+</footer>
+
+<script>
+  const projetos = [
+    {
+      nome: "App Delivery Brito",
+      descricao: "Sistema de login e cadastro com interface moderna.",
+      link: "#"
+    },
+    {
+      nome: "Portfólio Pessoal",
+      descricao: "Site responsivo com design moderno.",
+      link: "#"
+    },
+    {
+      nome: "Sistema de Login",
+      descricao: "Autenticação com validação de dados.",
+      link: "#"
+    }
+  ];
+
+  const container = document.getElementById("lista-projetos");
+
+  projetos.forEach(projeto => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+
+    card.innerHTML = `
+      <h3>${projeto.nome}</h3>
+      <p>${projeto.descricao}</p>
+      <a href="${projeto.link}" target="_blank">Ver projeto →</a>
+    `;
+
+    container.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
